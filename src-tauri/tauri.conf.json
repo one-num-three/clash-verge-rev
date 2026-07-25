@@ -29,12 +29,6 @@
   "productName": "Clash Verge",
   "identifier": "io.github.clash-verge-rev.clash-verge-rev",
   "plugins": {
-    "updater": {
-      "active": false,
-      "windows": {
-        "installMode": "passive"
-      }
-    },
     "deep-link": {
       "desktop": {
         "schemes": ["clash", "clash-verge"]
