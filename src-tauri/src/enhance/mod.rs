@@ -713,6 +713,8 @@ pub async fn enhance() -> Result<(Mapping, HashSet<String>, HashMap<String, Resu
         clash_core,
         enable_tun,
         enable_builtin,
+        child_safety_enabled,
+        child_safety_domains,
         socks_enabled,
         http_enabled,
         enable_dns_settings,
