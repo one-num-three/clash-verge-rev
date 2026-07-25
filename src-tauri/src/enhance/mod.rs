@@ -1,4 +1,5 @@
 mod chain;
+mod child_safety;
 pub mod field;
 mod merge;
 mod script;
@@ -7,6 +8,7 @@ mod tun;
 
 use self::{
     chain::{AsyncChainItemFrom as _, ChainItem, ChainType},
+    child_safety::apply_child_safety_rules,
     field::{use_keys, use_lowercase, use_sort},
     merge::use_merge,
     script::use_script,
@@ -33,6 +35,8 @@ struct ConfigValues {
     clash_core: Option<String>,
     enable_tun: bool,
     enable_builtin: bool,
+    child_safety_enabled: bool,
+    child_safety_domains: Vec<std::string::String>,
     socks_enabled: bool,
     http_enabled: bool,
     enable_dns_settings: bool,
@@ -113,16 +117,32 @@ async fn get_config_values() -> ConfigValues {
     let IVerge {
         ref enable_tun_mode,
         ref enable_builtin_enhanced,
+        ref child_safety_enabled,
+        ref child_safety_domains,
         ref verge_socks_enabled,
         ref verge_http_enabled,
         ref enable_dns_settings,
         ..
     } = **verge_arc;
 
-    let (clash_core, enable_tun, enable_builtin, socks_enabled, http_enabled, enable_dns_settings) = (
+    let (
+        clash_core,
+        enable_tun,
+        enable_builtin,
+        child_safety_enabled,
+        child_safety_domains,
+        socks_enabled,
+        http_enabled,
+        enable_dns_settings,
+    ) = (
         Some(verge_arc.get_valid_clash_core()),
         enable_tun_mode.unwrap_or(false) && !Config::tun_suppressed_for_session(),
         enable_builtin_enhanced.unwrap_or(true),
+        child_safety_enabled.unwrap_or(false),
+        child_safety_domains
+            .as_ref()
+            .map(|domains| domains.iter().map(|domain| domain.to_string()).collect())
+            .unwrap_or_default(),
         verge_socks_enabled.unwrap_or(false),
         verge_http_enabled.unwrap_or(false),
         enable_dns_settings.unwrap_or(false),
@@ -142,6 +162,8 @@ async fn get_config_values() -> ConfigValues {
         clash_core,
         enable_tun,
         enable_builtin,
+        child_safety_enabled,
+        child_safety_domains,
         socks_enabled,
         http_enabled,
         enable_dns_settings,
@@ -764,6 +786,7 @@ pub async fn enhance() -> Result<(Mapping, HashSet<String>, HashMap<String, Resu
     let config = enforce_control_plane(config, control_plane);
     let config = enforce_dns_ipv6(config, dns_ipv6);
     let config = ensure_lan_bind_address(config);
+    let config = apply_child_safety_rules(config, child_safety_enabled, &child_safety_domains);
 
     let config = cleanup_proxy_groups(config);
     let config = use_sort(config);

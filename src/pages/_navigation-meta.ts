@@ -22,4 +22,8 @@ export const navigationItems = {
     label: 'layout.components.navigation.tabs.settings',
     path: '/settings',
   },
+  kids: {
+    label: 'layout.components.navigation.tabs.kids',
+    path: '/kids',
+  },
 } as const

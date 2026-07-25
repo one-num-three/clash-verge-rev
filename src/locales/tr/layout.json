@@ -9,7 +9,8 @@
         "rules": "Kurallar",
         "logs": "Günlükler",
         "unlock": "Test",
-        "settings": "Ayarlar"
+        "settings": "Ayarlar",
+        "kids": "Kids"
       },
       "menu": {
         "reorderMode": "Menu reorder mode",

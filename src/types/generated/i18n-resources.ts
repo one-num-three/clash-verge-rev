@@ -192,6 +192,36 @@ export interface TranslationResources {
         }
       }
     }
+    kids: {
+      feedback: {
+        duplicateDomain: string
+        invalidDomain: string
+        updated: string
+      }
+      page: {
+        add: string
+        builtinDescription: string
+        builtinTitle: string
+        categories: {
+          adult: string
+          gambling: string
+          highRisk: string
+        }
+        customDescription: string
+        customTitle: string
+        disabled: string
+        disabledDescription: string
+        domainLabel: string
+        domainPlaceholder: string
+        empty: string
+        enabled: string
+        enabledDescription: string
+        remove: string
+        title: string
+        toggleTitle: string
+        tunWarning: string
+      }
+    }
     layout: {
       components: {
         navigation: {
@@ -206,6 +236,7 @@ export interface TranslationResources {
           tabs: {
             connections: string
             home: string
+            kids: string
             logs: string
             profiles: string
             proxies: string

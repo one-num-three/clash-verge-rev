@@ -4,6 +4,7 @@ import HomeOutlinedIcon from '@mui/icons-material/HomeOutlined'
 import LanguageOutlinedIcon from '@mui/icons-material/LanguageOutlined'
 import LockOpenOutlinedIcon from '@mui/icons-material/LockOpenOutlined'
 import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
+import ShieldOutlinedIcon from '@mui/icons-material/ShieldOutlined'
 import SubjectOutlinedIcon from '@mui/icons-material/SubjectOutlined'
 import WifiOutlinedIcon from '@mui/icons-material/WifiOutlined'
 import { type ComponentType, type ReactNode } from 'react'
@@ -20,6 +21,7 @@ import UnlockSvg from '@/assets/image/itemicon/unlock.svg?react'
 import { navigationItems } from './_navigation-meta'
 import ConnectionsPage from './connections'
 import HomePage from './home'
+import KidsPage from './kids'
 import LogsPage from './logs'
 import ProfilePage from './profiles'
 import ProxyPage from './proxies'
@@ -74,5 +76,10 @@ export const navItems: NavigationItem[] = [
     ...navigationItems.settings,
     icon: [<SettingsOutlinedIcon key="mui" />, <SettingsSvg key="svg" />],
     Component: SettingPage,
+  },
+  {
+    ...navigationItems.kids,
+    icon: [<ShieldOutlinedIcon key="mui" />, <ShieldOutlinedIcon key="svg" />],
+    Component: KidsPage,
   },
 ]

@@ -85,6 +85,12 @@ pub struct IVerge {
     /// clash tun mode
     pub enable_tun_mode: Option<bool>,
 
+    /// child safety mode, injecting local REJECT rules into the runtime config
+    pub child_safety_enabled: Option<bool>,
+
+    /// extra domains added by the parent to the child safety blocklist
+    pub child_safety_domains: Option<Vec<String>>,
+
     /// can the app auto startup
     pub enable_auto_launch: Option<bool>,
 

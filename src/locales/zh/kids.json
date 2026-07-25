@@ -1,0 +1,30 @@
+{
+  "page": {
+    "title": "儿童防护",
+    "toggleTitle": "儿童安全防护",
+    "enabled": "已开启",
+    "disabled": "已关闭",
+    "enabledDescription": "高风险域名会在普通路由规则前被拒绝。",
+    "disabledDescription": "防护已关闭，不会改变现有订阅规则。",
+    "tunWarning": "TUN 模式未开启，防护只覆盖已经经过 mihomo 的流量。",
+    "builtinTitle": "内置防护名单",
+    "builtinDescription": "本地初始名单覆盖成人内容、赌博博彩，以及高风险下载或钓鱼域名。",
+    "categories": {
+      "adult": "成人内容（{{count}} 个域名）",
+      "gambling": "赌博博彩（{{count}} 个域名）",
+      "highRisk": "高风险下载（{{count}} 个域名）"
+    },
+    "customTitle": "自定义屏蔽域名",
+    "customDescription": "每次添加一个域名，子域名会自动一并屏蔽。",
+    "domainLabel": "域名",
+    "domainPlaceholder": "example.com",
+    "add": "添加",
+    "remove": "删除",
+    "empty": "还没有自定义域名。"
+  },
+  "feedback": {
+    "invalidDomain": "请输入有效域名，例如 example.com。",
+    "duplicateDomain": "这个域名已经在屏蔽列表中。",
+    "updated": "儿童防护设置已更新。"
+  }
+}

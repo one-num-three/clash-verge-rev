@@ -91,6 +91,7 @@ Run: `git add src-tauri/src/enhance/child_safety.rs src-tauri/src/enhance/mod.rs
 - Modify: `src-tauri/src/enhance/child_safety.rs`
 - Modify: `src-tauri/src/enhance/mod.rs`
 - Modify: `src-tauri/src/config/verge.rs`
+- Modify: `src-tauri/src/feat/config.rs`
 - Modify: `src/types/global.d.ts`
 
 **Interfaces:**
@@ -151,7 +152,7 @@ Expected: all child-safety tests pass.
 
 - [ ] **Step 5: Commit the backend implementation**
 
-Run: `git add src-tauri/src/enhance/child_safety.rs src-tauri/src/enhance/mod.rs src-tauri/src/config/verge.rs src/types/global.d.ts && git commit -m "feat: add child safety block rules"`
+Run: `git add src-tauri/src/enhance/child_safety.rs src-tauri/src/enhance/mod.rs src-tauri/src/config/verge.rs src-tauri/src/feat/config.rs src/types/global.d.ts && git commit -m "feat: add child safety block rules"`
 
 ### Task 3: Add a tested frontend domain normalizer
 
@@ -281,4 +282,3 @@ Run: `git diff --check; git status --short; git log -5 --oneline`.
 - [ ] **Step 5: Report exact verification results and the three built-in category lists**
 
 Mention that the feature is mihomo rule injection, requires TUN for whole-device coverage, and that the built-in domains are seed coverage supplemented by custom domains.
-

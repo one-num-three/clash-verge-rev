@@ -1,0 +1,30 @@
+{
+  "page": {
+    "title": "Kids Protection",
+    "toggleTitle": "Child safety protection",
+    "enabled": "On",
+    "disabled": "Off",
+    "enabledDescription": "High-risk domains are rejected before normal routing rules.",
+    "disabledDescription": "Protection is off. Existing subscription rules are unchanged.",
+    "tunWarning": "TUN mode is off. Protection only covers traffic that already passes through mihomo.",
+    "builtinTitle": "Built-in protection list",
+    "builtinDescription": "A local seed list covers adult content, gambling, and high-risk download or phishing domains.",
+    "categories": {
+      "adult": "Adult content ({{count}} domains)",
+      "gambling": "Gambling ({{count}} domains)",
+      "highRisk": "High-risk downloads ({{count}} domains)"
+    },
+    "customTitle": "Custom blocked domains",
+    "customDescription": "Add one domain at a time. Subdomains are included automatically.",
+    "domainLabel": "Domain",
+    "domainPlaceholder": "example.com",
+    "add": "Add",
+    "remove": "Remove",
+    "empty": "No custom domains yet."
+  },
+  "feedback": {
+    "invalidDomain": "Enter a valid domain, such as example.com.",
+    "duplicateDomain": "This domain is already in the list.",
+    "updated": "Kids protection settings updated."
+  }
+}
