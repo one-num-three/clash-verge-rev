@@ -42,6 +42,10 @@ Supports Windows (x64/x86), Linux (x64/arm64) and macOS 11+ (intel/apple).
 
 #### 安装说明和常见问题，请到 [文档页](https://clash-verge-rev.github.io/) 查看
 
+#### 本 fork 的构建说明
+
+`build/child-safety` 分支生成的是未签名的 Windows 构建，并且不会生成更新器制品。请只从本 fork 的已验证发布页获取安装包；需要新版本时，请手动下载并安装最新发布包。
+
 ### TG 频道: [@clash_verge_rev](https://t.me/clash_verge_re)
 
 ---
